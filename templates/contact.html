@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Iyunga Secondary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                 alt="Iyunga Secondary Logo">
+
+            <div>
+
+                <h2>Iyunga</h2>
+
+                <span>
+                    Secondary School
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('index') }}"
+               class="menu-item">
+
+                <span>▣</span>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{{ url_for('students') }}"
+               class="menu-item">
+
+                <span>♙</span>
+                <span>Students</span>
+
+            </a>
+
+
+            <a href="{{ url_for('add_student') }}"
+               class="menu-item">
+
+                <span>＋</span>
+                <span>Add Student</span>
+
+            </a>
+
+
+            <div class="menu-title">
+                SYSTEM
+            </div>
+
+
+            <a href="{{ url_for('about') }}"
+               class="menu-item">
+
+                <span>ⓘ</span>
+                <span>About</span>
+
+            </a>
+
+
+            <a href="{{ url_for('contact') }}"
+               class="menu-item active">
+
+                <span>☎</span>
+                <span>Contact</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="user-box">
+
+                <div class="user-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <small>
+                        System Admin
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>
+                    Contact
+                </h1>
+
+                <p>
+                    Get in touch with Iyunga Secondary School
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button class="notification-btn">
+                    ♢
+                </button>
+
+
+                <div class="header-user">
+
+                    <div class="user-avatar small">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                        <small>
+                            Admin
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             CONTACT CONTENT
+        ========================== -->
+
+        <section class="contact-page">
+
+
+            <div class="contact-grid">
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="contact-info-card">
+
+                    <h2>
+                        Contact Information
+                    </h2>
+
+                    <p>
+                        For questions, suggestions or additional
+                        information, please contact the school
+                        administration.
+                    </p>
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            📍
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Location
+                            </strong>
+
+                            <span>
+                                Iyunga, Mbeya, Tanzania
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            📞
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Phone
+                            </strong>
+
+                            <span>
+                                +255 745639028
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            ✉
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Email
+                            </strong>
+
+                            <span>
+                                iyunyasec@gmail.com
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            🕐
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Office Hours
+                            </strong>
+
+                            <span>
+                                Monday - Friday
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT FORM -->
+
+                <div class="contact-form-card">
+
+                    <h2>
+                        Send Us a Message
+                    </h2>
+
+                    <p>
+                        Fill in the form below to send a message
+                        to the school administration.
+                    </p>
+
+{% if success %}
+    <div class="success-message">
+        ✅ Your message has been sent successfully!
+        The school administration will review it.
+    </div>
+{% endif %}
+                    <form method="POST"
+                          action="{{ url_for('contact') }}">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                placeholder="Enter your full name"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Subject
+                            </label>
+
+                            <input
+                                type="text"
+                                name="subject"
+                                placeholder="Enter message subject"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Message
+                            </label>
+
+                            <textarea
+                                name="message"
+                                rows="6"
+                                placeholder="Write your message here..."
+                                required></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="send-message-btn">
+
+                            ✈ Send Message
+
+                        </button>
+
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            © 2026 Iyunga Secondary School —
+            Student Management System
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

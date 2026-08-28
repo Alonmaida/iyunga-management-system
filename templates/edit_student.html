@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student | Iyunga Secondary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="app-container">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                 alt="Iyunga Secondary Logo">
+
+            <div>
+
+                <h2>Iyunga</h2>
+
+                <span>Secondary School</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('index') }}"
+               class="menu-item">
+
+                <span>▣</span>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{{ url_for('students') }}"
+               class="menu-item active">
+
+                <span>♙</span>
+                <span>Students</span>
+
+            </a>
+
+
+            <a href="{{ url_for('add_student') }}"
+               class="menu-item">
+
+                <span>＋</span>
+                <span>Add Student</span>
+
+            </a>
+
+
+            <div class="menu-title">
+                SYSTEM
+            </div>
+
+
+            <a href="{{ url_for('about') }}"
+               class="menu-item">
+
+                <span>ⓘ</span>
+                <span>About</span>
+
+            </a>
+
+
+            <a href="{{ url_for('contact') }}"
+               class="menu-item">
+
+                <span>☎</span>
+                <span>Contact</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="user-box">
+
+                <div class="user-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong>Administrator</strong>
+
+                    <small>System Admin</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>
+                    Edit Student
+                </h1>
+
+                <p>
+                    Update student information
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <div class="header-user">
+
+                    <div class="user-avatar small">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                        <small>
+                            Admin
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- EDIT FORM -->
+
+        <section class="add-student-page">
+
+
+            <div class="form-introduction">
+
+                <h2>
+                    Update Student Information
+                </h2>
+
+                <p>
+                    Edit the student's information below
+                    and save your changes.
+                </p>
+
+            </div>
+
+
+
+            <div class="student-form-card">
+
+
+                <form method="POST"
+                      action="{{ url_for('edit_student', id=student['id']) }}">
+
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <div class="form-section">
+
+
+                        <div class="form-section-title">
+
+                            <div class="form-section-icon">
+                                01
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Personal Information
+                                </h3>
+
+                                <p>
+                                    Basic student information
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Student ID
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="student_id"
+                                    value="{{ student['student_id'] }}"
+                                    required>
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    First Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="first_name"
+                                    value="{{ student['first_name'] }}"
+                                    required>
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Last Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="last_name"
+                                    value="{{ student['last_name'] }}"
+                                    required>
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Gender
+                                </label>
+
+                                <select
+                                    name="gender"
+                                    required>
+
+                                    <option value="Male"
+                                        {% if student['gender'] == 'Male' %}
+                                            selected
+                                        {% endif %}>
+
+                                        Male
+
+                                    </option>
+
+
+                                    <option value="Female"
+                                        {% if student['gender'] == 'Female' %}
+                                            selected
+                                        {% endif %}>
+
+                                        Female
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Date of Birth
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="dob"
+                                    value="{{ student['dob'] }}"
+                                    required>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SCHOOL INFORMATION -->
+
+                    <div class="form-section">
+
+
+                        <div class="form-section-title">
+
+                            <div class="form-section-icon">
+                                02
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    School Information
+                                </h3>
+
+                                <p>
+                                    Academic information
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Class
+                                </label>
+
+                                <select
+                                    name="class"
+                                    required>
+
+
+                                    <option value="Form 1"
+                                        {% if student['class_name'] == 'Form 1' %}
+                                            selected
+                                        {% endif %}>
+
+                                        Form 1
+
+                                    </option>
+
+
+                                    <option value="Form 2"
+                                        {% if student['class_name'] == 'Form 2' %}
+                                            selected
+                                        {% endif %}>
+
+                                        Form 2
+
+                                    </option>
+
+
+                                    <option value="Form 3"
+                                        {% if student['class_name'] == 'Form 3' %}
+                                            selected
+                                        {% endif %}>
+
+                                        Form 3
+
+                                    </option>
+
+
+                                    <option value="Form 4"
+                                        {% if student['class_name'] == 'Form 4' %}
+                                            selected
+                                        {% endif %}>
+
+                                        Form 4
+
+                                    </option>
+
+
+                                </select>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PARENT INFORMATION -->
+
+                    <div class="form-section">
+
+
+                        <div class="form-section-title">
+
+                            <div class="form-section-icon">
+                                03
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Parent / Guardian Information
+                                </h3>
+
+                                <p>
+                                    Contact information
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Parent / Guardian Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="parent_name"
+                                    value="{{ student['parent_name'] }}"
+                                    required>
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    name="phone"
+                                    value="{{ student['phone'] }}"
+                                    required>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="form-actions">
+
+
+                        <a href="{{ url_for('students') }}"
+                           class="cancel-btn">
+
+                            Cancel
+
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="save-btn">
+
+                            Save Changes
+
+                        </button>
+
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+
+        </section>
+
+
+
+        <footer>
+
+            © 2026 Iyunga Secondary School —
+            Student Management System
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

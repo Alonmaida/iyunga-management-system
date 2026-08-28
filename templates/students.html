@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Students | Iyunga Secondary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="app-container">
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                 alt="Iyunga Secondary Logo">
+
+            <div>
+
+                <h2>Iyunga</h2>
+
+                <span>Secondary School</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('index') }}"
+               class="menu-item">
+
+                <span>▣</span>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{{ url_for('students') }}"
+               class="menu-item active">
+
+                <span>♙</span>
+                <span>Students</span>
+
+            </a>
+
+
+            <a href="{{ url_for('add_student') }}"
+               class="menu-item">
+
+                <span>＋</span>
+                <span>Add Student</span>
+
+            </a>
+
+
+            <div class="menu-title">
+                SYSTEM
+            </div>
+
+
+            <a href="{{ url_for('about') }}"
+               class="menu-item">
+
+                <span>ⓘ</span>
+                <span>About</span>
+
+            </a>
+
+
+            <a href="{{ url_for('contact') }}"
+               class="menu-item">
+
+                <span>☎</span>
+                <span>Contact</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="user-box">
+
+                <div class="user-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <small>
+                        System Admin
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>
+                    Students
+                </h1>
+
+                <p>
+                    View and manage registered students
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button class="notification-btn">
+                    ♢
+                </button>
+
+
+                <div class="header-user">
+
+                    <div class="user-avatar small">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                        <small>
+                            Admin
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================
+             STUDENT CONTENT
+        ========================== -->
+
+        <section class="students-page">
+
+
+            <!-- PAGE ACTIONS -->
+
+            <div class="students-toolbar">
+
+
+                <div>
+
+                    <h2>
+                        Student Records
+                    </h2>
+
+                    <p>
+                        Manage all student information
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('add_student') }}"
+                   class="add-student-btn">
+
+                    <span>＋</span>
+
+                    Add Student
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="student-tools">
+
+
+                <div class="search-wrapper">
+
+                    <span>
+                        ⌕
+                    </span>
+
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Search by name or student ID...">
+
+                </div>
+
+
+                <select id="classFilter">
+
+                    <option value="">
+                        All Classes
+                    </option>
+
+                    <option value="Form 1">
+                        Form 1
+                    </option>
+
+                    <option value="Form 2">
+                        Form 2
+                    </option>
+
+                    <option value="Form 3">
+                        Form 3
+                    </option>
+
+                    <option value="Form 4">
+                        Form 4
+                    </option>
+
+                </select>
+
+
+                <select id="genderFilter">
+
+                    <option value="">
+                        All Gender
+                    </option>
+
+                    <option value="Male">
+                        Male
+                    </option>
+
+                    <option value="Female">
+                        Female
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- =========================
+                 TABLE
+            ========================== -->
+
+            <div class="students-table-card">
+
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h3>
+                            All Students
+                        </h3>
+
+                        <span>
+                            Student information
+                        </span>
+
+                    </div>
+
+
+                    <div class="student-count">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong id="studentCount">
+    {{ students|length }}
+</strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="table-container">
+
+                    <table id="studentsTable">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    Student ID
+                                </th>
+
+                                <th>
+                                    Student Name
+                                </th>
+
+                                <th>
+                                    Gender
+                                </th>
+
+                                <th>
+                                    Class
+                                </th>
+
+                                <th>
+                                    Date of Birth
+                                </th>
+
+                                <th>
+                                    Phone
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+{% if students %}
+
+    {% for student in students %}
+
+    <tr>
+
+        <td>
+            {{ loop.index }}
+        </td>
+
+        <td>
+            <strong class="student-id">
+                {{ student['student_id'] }}
+            </strong>
+        </td>
+
+        <td>
+
+            <div class="student-name">
+
+                <div class="student-avatar
+                    {% if student['gender'] == 'Female' %}
+                        female
+                    {% endif %}">
+
+                    {{ student['first_name'][0] }}{{ student['last_name'][0] }}
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ student['first_name'] }}
+                        {{ student['last_name'] }}
+                    </strong>
+
+                    <small>
+                        Student
+                    </small>
+
+                </div>
+
+            </div>
+
+        </td>
+
+        <td>
+
+            <span class="gender
+                {% if student['gender'] == 'Female' %}
+                    female
+                {% else %}
+                    male
+                {% endif %}">
+
+                {{ student['gender'] }}
+
+            </span>
+
+        </td>
+
+        <td>
+            {{ student['class_name'] }}
+        </td>
+
+        <td>
+            {{ student['dob'] }}
+        </td>
+
+        <td>
+            {{ student['phone'] }}
+        </td>
+
+        <td>
+
+            <div class="action-buttons">
+
+                <a href="{{ url_for('edit_student', id=student['id']) }}"
+   class="edit-action">
+
+    Edit
+
+</a>
+
+             <form action="{{ url_for('delete_student', id=student['id']) }}"
+      method="POST"
+      style="display: inline;"
+      onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+    <button type="submit" class="delete-action">
+        Delete
+    </button>
+
+</form>
+
+            </div>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+{% else %}
+
+    <tr>
+
+        <td colspan="8"
+            class="empty-state">
+
+            <div>
+
+                <span>♙</span>
+
+                <h3>
+                    No Students Registered
+                </h3>
+
+                <p>
+                    Add your first student to get started.
+                </p>
+
+            </div>
+
+        </td>
+
+    </tr>
+
+{% endif %}
+
+</tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- TABLE FOOTER -->
+
+                <div class="table-footer">
+
+                    <span>
+                        Showing <strong id="showingCount">{{ students|length }}</strong> students
+                    </span>
+
+
+                    <div class="pagination">
+
+                        <button disabled>
+                            Previous
+                        </button>
+
+                        <button class="current-page">
+                            1
+                        </button>
+
+                        <button disabled>
+                            Next
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <footer>
+
+            © 2026 Iyunga Secondary School —
+            Student Management System
+
+        </footer>
+
+
+    </main>
+
+
+</div>
+
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+
+</body>
+
+</html>

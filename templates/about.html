@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | Iyunga Secondary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                 alt="Iyunga Secondary Logo">
+
+            <div>
+                <h2>Iyunga</h2>
+                <span>Secondary School</span>
+            </div>
+
+        </div>
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('index') }}"
+               class="menu-item">
+
+                <span>▣</span>
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="{{ url_for('students') }}"
+               class="menu-item">
+
+                <span>♙</span>
+                <span>Students</span>
+
+            </a>
+
+            <a href="{{ url_for('add_student') }}"
+               class="menu-item">
+
+                <span>＋</span>
+                <span>Add Student</span>
+
+            </a>
+
+            <div class="menu-title">
+                SYSTEM
+            </div>
+
+            <a href="{{ url_for('about') }}"
+               class="menu-item active">
+
+                <span>ⓘ</span>
+                <span>About</span>
+
+            </a>
+
+            <a href="{{ url_for('contact') }}"
+               class="menu-item">
+
+                <span>☎</span>
+                <span>Contact</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="user-box">
+
+                <div class="user-avatar">
+                    A
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>
+                    About
+                </h1>
+
+                <p>
+                    Learn more about Iyunga Secondary School
+                </p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <button class="notification-btn">
+                    ♢
+                </button>
+
+                <div class="header-user">
+
+                    <div class="user-avatar small">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>Administrator</strong>
+
+                        <small>
+                            Admin
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             ABOUT CONTENT
+        ========================== -->
+
+        <section class="about-page">
+
+            <div class="about-hero">
+
+                <div class="about-logo">
+                    <img src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                         alt="Iyunga Secondary School Logo">
+                </div>
+
+                <div>
+                    <h2>Iyunga Secondary School</h2>
+
+                    <p>
+                        Welcome to Iyunga Secondary School. This platform
+                        provides a simple and efficient way to manage
+                        student information and school records.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="about-cards">
+
+                <div class="about-card">
+
+                    <div class="about-card-icon">
+                        🎓
+                    </div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To provide quality education and create an
+                        environment that helps students develop knowledge,
+                        skills, discipline and confidence.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <div class="about-card-icon">
+                        🌟
+                    </div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        To develop responsible, knowledgeable and
+                        innovative students who are prepared to contribute
+                        positively to society.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <div class="about-card-icon">
+                        🏫
+                    </div>
+
+                    <h3>Our School</h3>
+
+                    <p>
+                        Iyunga Secondary School is committed to providing
+                        students with quality learning opportunities and
+                        supporting their academic development.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="system-card">
+
+                <h2>
+                    Student Management System
+                </h2>
+
+                <p>
+                    The Iyunga Secondary Student Management System is a
+                    web-based application developed to make student
+                    information management easier and more organized.
+                </p>
+
+                <div class="system-features">
+
+                    <div>
+                        <strong>👨‍🎓 Student Registration</strong>
+                        <span>
+                            Register and store student information.
+                        </span>
+                    </div>
+
+                    <div>
+                        <strong>📋 Student Records</strong>
+                        <span>
+                            View and manage registered students.
+                        </span>
+                    </div>
+
+                    <div>
+                        <strong>✏️ Information Management</strong>
+                        <span>
+                            Update student information when required.
+                        </span>
+                    </div>
+
+                    <div>
+                        <strong>🔐 Administration</strong>
+                        <span>
+                            Manage important system operations securely.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            © 2026 Iyunga Secondary School —
+            Student Management System
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

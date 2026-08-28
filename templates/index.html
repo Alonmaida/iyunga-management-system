@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Iyunga Secondary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="app-container">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                 alt="Iyunga Secondary Logo">
+
+            <div>
+
+                <h2>Iyunga</h2>
+
+                <span>Secondary School</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('index') }}"
+               class="menu-item active">
+
+                <span>▣</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{{ url_for('students') }}"
+               class="menu-item">
+
+                <span>♙</span>
+
+                <span>Students</span>
+
+            </a>
+
+
+            <a href="{{ url_for('add_student') }}"
+               class="menu-item">
+
+                <span>＋</span>
+
+                <span>Add Student</span>
+
+            </a>
+
+
+            <div class="menu-title">
+                SYSTEM
+            </div>
+
+
+            <a href="{{ url_for('about') }}"
+               class="menu-item">
+
+                <span>ⓘ</span>
+
+                <span>About</span>
+
+            </a>
+
+
+            <a href="{{ url_for('contact') }}"
+               class="menu-item">
+
+                <span>☎</span>
+
+                <span>Contact</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="user-box">
+
+                <div class="user-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <small>
+                        System Admin
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- MAIN AREA -->
+
+    <main class="main-content">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+
+
+            <div>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+                <p>
+                    Welcome to Iyunga Secondary Student Management System
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button class="notification-btn">
+                    ♢
+                </button>
+
+                <div class="header-user">
+
+                    <div class="user-avatar small">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                        <small>
+                            Admin
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- STATISTICS -->
+
+      <section class="stats-grid">
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ♙
+        </div>
+
+        <div>
+
+            <p>
+                Total Students
+            </p>
+
+            <h2>
+                {{ total_students }}
+            </h2>
+
+            <span>
+                Registered students
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ♂
+        </div>
+
+        <div>
+
+            <p>
+                Male Students
+            </p>
+
+            <h2>
+                {{ male_students }}
+            </h2>
+
+            <span>
+                Male students
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ♀
+        </div>
+
+        <div>
+
+            <p>
+                Female Students
+            </p>
+
+            <h2>
+                {{ female_students }}
+            </h2>
+
+            <span>
+                Female students
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ▦
+        </div>
+
+        <div>
+
+            <p>
+                Classes
+            </p>
+
+            <h2>
+                {{ classes }}
+            </h2>
+
+            <span>
+                Active classes
+            </span>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+        <!-- CONTENT GRID -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Quick Actions
+                        </h3>
+
+                        <p>
+                            Manage student records
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+
+                    <a href="{{ url_for('add_student') }}"
+                       class="quick-action primary">
+
+                        <span class="action-icon">
+                            ＋
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Add Student
+                            </strong>
+
+                            <small>
+                                Register a new student
+                            </small>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <a href="{{ url_for('students') }}"
+                       class="quick-action">
+
+                        <span class="action-icon">
+                            ♙
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                View Students
+                            </strong>
+
+                            <small>
+                                View student records
+                            </small>
+
+                        </div>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SYSTEM INFO -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            System Overview
+                        </h3>
+
+                        <p>
+                            Student management
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="overview-item">
+
+                    <span>
+                        System Status
+                    </span>
+
+                    <strong class="status">
+                        ● Active
+                    </strong>
+
+                </div>
+
+
+                <div class="overview-item">
+
+                    <span>
+                        User Role
+                    </span>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                </div>
+
+
+                <div class="overview-item">
+
+                    <span>
+                        Database
+                    </span>
+
+                    <strong>
+                        Ready
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            © 2026 Iyunga Secondary School —
+            Student Management System
+
+        </footer>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

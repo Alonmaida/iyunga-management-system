@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Student | Iyunga Secondary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                 alt="Iyunga Secondary Logo">
+
+            <div>
+                <h2>Iyunga</h2>
+                <span>Secondary School</span>
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('index') }}"
+               class="menu-item">
+
+                <span>▣</span>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{{ url_for('students') }}"
+               class="menu-item">
+
+                <span>♙</span>
+                <span>Students</span>
+
+            </a>
+
+
+            <a href="{{ url_for('add_student') }}"
+               class="menu-item active">
+
+                <span>＋</span>
+                <span>Add Student</span>
+
+            </a>
+
+
+            <div class="menu-title">
+                SYSTEM
+            </div>
+
+
+            <a href="{{ url_for('about') }}"
+               class="menu-item">
+
+                <span>ⓘ</span>
+                <span>About</span>
+
+            </a>
+
+
+            <a href="{{ url_for('contact') }}"
+               class="menu-item">
+
+                <span>☎</span>
+                <span>Contact</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="user-box">
+
+                <div class="user-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong>Administrator</strong>
+
+                    <small>System Admin</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Add Student</h1>
+
+                <p>
+                    Register a new student into the system
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button class="notification-btn">
+                    ♢
+                </button>
+
+
+                <div class="header-user">
+
+                    <div class="user-avatar small">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>Administrator</strong>
+
+                        <small>Admin</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FORM -->
+
+        <section class="add-student-page">
+
+
+            <div class="form-introduction">
+
+                <div>
+
+                    <h2>
+                        Student Information
+                    </h2>
+
+                    <p>
+                        Fill in the information below to register
+                        a new student.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="student-form-card">
+
+
+                <form method="POST"
+                      action="{{ url_for('add_student') }}">
+
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <div class="form-section">
+
+                        <div class="form-section-title">
+
+                            <div class="form-section-icon">
+                                01
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Personal Information
+                                </h3>
+
+                                <p>
+                                    Basic information about the student
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label for="student_id">
+                                    Student ID
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="student_id"
+                                    name="student_id"
+                                    placeholder="e.g. IY001"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="first_name">
+                                    First Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="first_name"
+                                    name="first_name"
+                                    placeholder="Enter first name"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="last_name">
+                                    Last Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="last_name"
+                                    name="last_name"
+                                    placeholder="Enter last name"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="gender">
+                                    Gender
+                                </label>
+
+                                <select
+                                    id="gender"
+                                    name="gender"
+                                    required>
+
+                                    <option value="">
+                                        Select gender
+                                    </option>
+
+                                    <option value="Male">
+                                        Male
+                                    </option>
+
+                                    <option value="Female">
+                                        Female
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="dob">
+                                    Date of Birth
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="dob"
+                                    name="dob"
+                                    required>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SCHOOL INFORMATION -->
+
+                    <div class="form-section">
+
+                        <div class="form-section-title">
+
+                            <div class="form-section-icon">
+                                02
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    School Information
+                                </h3>
+
+                                <p>
+                                    Academic information
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label for="class">
+                                    Class
+                                </label>
+
+                                <select
+                                    id="class"
+                                    name="class"
+                                    required>
+
+                                    <option value="">
+                                        Select class
+                                    </option>
+
+                                    <option value="Form 1">
+                                        Form 1
+                                    </option>
+
+                                    <option value="Form 2">
+                                        Form 2
+                                    </option>
+
+                                    <option value="Form 3">
+                                        Form 3
+                                    </option>
+
+                                    <option value="Form 4">
+                                        Form 4
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PARENT INFORMATION -->
+
+                    <div class="form-section">
+
+                        <div class="form-section-title">
+
+                            <div class="form-section-icon">
+                                03
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Parent / Guardian Information
+                                </h3>
+
+                                <p>
+                                    Contact information
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label for="parent_name">
+                                    Parent / Guardian Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="parent_name"
+                                    name="parent_name"
+                                    placeholder="Enter full name"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="e.g. 0712345678"
+                                    required>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="form-actions">
+
+
+                        <a href="{{ url_for('students') }}"
+                           class="cancel-btn">
+
+                            Cancel
+
+                        </a>
+
+
+                        <button
+                            type="reset"
+                            class="clear-btn">
+
+                            Clear
+
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="save-btn">
+
+                            Save Student
+
+                        </button>
+
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+
+        </section>
+
+
+        <footer>
+
+            © 2026 Iyunga Secondary School —
+            Student Management System
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
